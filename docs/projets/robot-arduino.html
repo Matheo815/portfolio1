@@ -70,14 +70,6 @@
             <p>La consigne du moteur gauche, <code>uG</code>, varie de 0 à 1. À 0 %, la broche 5 reste à l’état bas. À 100 %, elle reste à l’état haut.</p>
             <p>Pour les valeurs intermédiaires, le temporisateur 3 génère un signal PWM. Le programme multiplie la valeur maximale du compteur (<code>ICR3</code>) par la consigne et écrit le résultat dans le registre de comparaison <code>OCR3A</code>.</p>
             <p>Le rapport cyclique correspond à la part de chaque période pendant laquelle le signal reste à l’état haut. Avec une consigne de 0,5, la sortie doit rester à l’état haut pendant environ la moitié de la période.</p>
-            <pre class="code-extrait" aria-label="Extrait du code PWM du moteur gauche"><code>if (uG == 0)
-  digitalWrite(5, LOW);
-else if (uG == 1)
-  digitalWrite(5, HIGH);
-else {
-  OCR3A = ICR3 * uG;
-  TCCR3A |= (1 &lt;&lt; COM3A1);
-}</code></pre>
           </article>
           <article class="card">
             <h2>Comment vérifier le fonctionnement ?</h2>

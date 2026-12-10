@@ -310,7 +310,6 @@ h4 { font-size: 1.13rem; letter-spacing: -.02em; }
 .jeu-case[data-pion="rouge"]::after { content: "R"; }
 .jeu-case[data-pion="jaune"]::after { content: "J"; }
 .jeu-case.jeu-gagnant { outline: 2px solid #fff; outline-offset: -4px; }
-.code-extrait { padding: 12px; border-radius: 8px; background: var(--wash); overflow-x: auto; }
 .project-detail-copy { display: grid; align-content: start; gap: 15px; }
 .activities-page .interest-card img { width: 100%; aspect-ratio: 3 / 2; border-radius: 0; object-fit: cover; }
 .interest-project-photo { align-self: start; }

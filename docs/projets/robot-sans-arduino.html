@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Concevoir un circuit de commande qui détecte un écart par rapport à une ligne au sol et corrige la trajectoire du robot.">
+  <meta name="theme-color" content="#101619">
+  <title>Robot suiveur de ligne sans Arduino — Mathéo Morel Ramirez</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="robot-sans-arduino-demo.js" defer></script>
+</head>
+<body class="project-page">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="wordmark" href="../index.html">
+        <span class="monogram" aria-hidden="true">M<span>.</span></span>
+        <span>Mathéo Morel Ramirez</span>
+      </a>
+      <a class="header-contact" href="../index.html#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre">
+      <div class="shell hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Électronique analogique et logique câblée</p>
+        <h1 id="titre">Robot suiveur de ligne sans Arduino</h1>
+        <p class="intro">Concevoir un circuit de commande qui détecte un écart par rapport à une ligne au sol et corrige la trajectoire du robot.</p>
+        <div class="actions">
+          <a class="button button-main" href="#demo-robot">Essayer la simulation <span class="arrow arrow-down" aria-hidden="true"></span></a>
+          <a class="button button-quiet" href="../index.html#projets">Retour aux projets</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" aria-label="Explication du projet">
+      <div class="shell">
+        <div class="two-col">
+          <figure class="card prototype-photo">
+            <img src="../images/robot-sans-arduino.webp" width="800" height="1000" alt="Vue de dessus du prototype avec son boîtier vert et son circuit câblé sur plaque d’essai" decoding="async">
+            <figcaption>Illustration générée par IA à partir de la photo originale du prototype.</figcaption>
+          </figure>
+          <div class="project-detail-copy">
+            <article class="card">
+              <h2>Principe du montage</h2>
+              <ol>
+                <li>Les capteurs au sol détectent la position du robot par rapport à la ligne.</li>
+                <li>Les comparateurs et la logique câblée déterminent la correction à appliquer.</li>
+                <li>Les étages de puissance transmettent la commande aux moteurs.</li>
+              </ol>
+            </article>
+            <article class="card">
+              <h2>De la détection à la commande</h2>
+              <p>Les comparateurs transforment les signaux des capteurs en états logiques selon un seuil. La logique câblée utilise ces états pour commander les moteurs via des étages de puissance.</p>
+              <p>Un temporisateur NE555 stabilise la commande. L’action sur les moteurs permet au robot d’ajuster sa trajectoire.</p>
+            </article>
+            <article class="card">
+              <h2>Compétences mobilisées</h2>
+              <p>Lecture d’un schéma, traitement de signaux de capteurs et câblage d’un circuit de commande.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section light alternate" id="demo-robot" aria-labelledby="titre-simulation">
+      <div class="shell">
+        <div class="section-head simulation-robot-titre">
+          <h2 id="titre-simulation">Simuler le suivi de ligne</h2>
+          <p>Déplace le robot entre les bords de la ligne noire, puis lance la correction pour le ramener au centre.</p>
+        </div>
+        <div class="card simulation-robot">
+          <div class="robot-piste" aria-hidden="true">
+            <div class="robot-modele" id="robot-modele">
+              <span class="robot-repere">↑</span>
+            </div>
+          </div>
+          <div class="robot-commandes">
+            <label for="robot-ecart">Position du robot par rapport à la ligne</label>
+            <input id="robot-ecart" type="range" min="-6" max="6" step="1" value="6">
+            <div class="robot-reperes" aria-hidden="true"><span>Bord gauche</span><span>Centre</span><span>Bord droit</span></div>
+            <dl class="robot-etats">
+              <div><dt>Capteur gauche</dt><dd id="robot-capteur-gauche">Ligne détectée</dd></div>
+              <div><dt>Capteur droit</dt><dd id="robot-capteur-droit">Fond détecté</dd></div>
+              <div><dt>Moteur gauche</dt><dd id="robot-moteur-gauche">Ralentit</dd></div>
+              <div><dt>Moteur droit</dt><dd id="robot-moteur-droit">Plus rapide</dd></div>
+            </dl>
+            <div class="actions robot-actions">
+              <button type="button" class="button button-main" id="robot-recentrer">Lancer la correction</button>
+              <p id="robot-correction" role="status">Le robot est à droite de la ligne. Il doit tourner à gauche.</p>
+            </div>
+            <noscript><p>Active JavaScript dans ton navigateur pour essayer la simulation.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <p>Mathéo Morel Ramirez · Portfolio GEII</p>
+      <a class="button button-quiet" href="../index.html#projets">Tous les projets</a>
+    </div>
+  </footer>
+</body>
+</html>

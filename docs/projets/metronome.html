@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Réaliser un montage électronique qui génère un signal périodique à un rythme réglable.">
+  <meta name="theme-color" content="#101619">
+  <title>Métronome réglable — Mathéo Morel Ramirez</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="metronome-demo.js" defer></script>
+</head>
+<body class="project-page">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="wordmark" href="../index.html">
+        <span class="monogram" aria-hidden="true">M<span>.</span></span>
+        <span>Mathéo Morel Ramirez</span>
+      </a>
+      <a class="header-contact" href="../index.html#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre">
+      <div class="shell hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Électronique et mesures</p>
+        <h1 id="titre">Métronome réglable</h1>
+        <p class="intro">Réaliser un montage électronique qui génère un signal périodique à un rythme réglable.</p>
+        <div class="actions">
+          <a class="button button-main" href="#demo-metronome">Essayer le métronome <span class="arrow arrow-down" aria-hidden="true"></span></a>
+          <a class="button button-quiet" href="../index.html#projets">Retour aux projets</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" aria-label="Explication du projet">
+      <div class="shell">
+        <div class="two-col">
+          <figure class="card prototype-photo">
+            <img src="../metronome.png" width="596" height="631" alt="Photo de la carte électronique du métronome réglable">
+            <figcaption>Photo du montage réalisé en cours.</figcaption>
+          </figure>
+          <div class="project-detail-copy">
+            <article class="card">
+              <h2>Produire un rythme réglable</h2>
+              <p>Le montage produit un signal qui se répète à intervalles réguliers. Cet intervalle est la période. Quand la période diminue, le signal se répète plus souvent et le rythme accélère.</p>
+              <p>Un signal de période égale à une demi-seconde, par exemple, se répète deux fois par seconde, soit 120 fois par minute.</p>
+            </article>
+            <article class="card">
+              <h2>Comment vérifier le signal ?</h2>
+              <ol>
+                <li>Visualiser le signal à l’oscilloscope et relever la période en mesurant l’intervalle entre deux cycles successifs, au même point du signal.</li>
+                <li>Comparer plusieurs périodes à réglage constant pour vérifier la régularité du rythme.</li>
+                <li>Modifier le réglage et mesurer à nouveau la période pour vérifier que le rythme change.</li>
+              </ol>
+              <p>Des mesures et des ajustements ont servi à vérifier la temporisation. Les résultats et les observations ont été consignés dans un compte rendu.</p>
+            </article>
+            <article class="card">
+              <h2>Compétences mobilisées</h2>
+              <p>Réaliser et régler un montage électronique, vérifier un signal et documenter les mesures.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section light alternate" id="demo-metronome" aria-labelledby="titre-demo">
+      <div class="shell">
+        <div class="section-head metronome-titre">
+          <h2 id="titre-demo">Essayer le métronome</h2>
+          <p>Cette simulation montre comment l’intervalle entre deux battements diminue quand le tempo augmente.</p>
+        </div>
+        <div class="card metronome-demo">
+          <div class="metronome-affichage">
+            <span class="metronome-voyant" id="metronome-pulsation" aria-hidden="true"></span>
+            <div>
+              <output class="metronome-bpm" id="metronome-valeur" for="metronome-tempo" aria-live="off">120 BPM</output>
+              <p>Période théorique : <output id="metronome-periode" for="metronome-tempo" aria-live="off">0,50 s</output></p>
+            </div>
+          </div>
+          <div class="metronome-commandes">
+            <label for="metronome-tempo">Tempo en battements par minute</label>
+            <input id="metronome-tempo" type="range" min="40" max="220" step="1" value="120">
+            <div class="metronome-bornes" aria-hidden="true"><span>40 BPM</span><span>220 BPM</span></div>
+            <div class="actions metronome-actions">
+              <button type="button" class="button button-main" id="metronome-lancer">Démarrer</button>
+              <label class="metronome-son"><input type="checkbox" id="metronome-son" checked> Activer le son</label>
+            </div>
+            <p id="metronome-etat" role="status">Métronome à l’arrêt.</p>
+            <noscript><p>Activez JavaScript dans votre navigateur pour essayer la simulation.</p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <p>Mathéo Morel Ramirez · Portfolio GEII</p>
+      <a class="button button-quiet" href="../index.html#projets">Tous les projets</a>
+    </div>
+  </footer>
+</body>
+</html>

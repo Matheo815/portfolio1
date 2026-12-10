@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Programmer un jeu en terminal qui gère les coups des joueurs et détecte un alignement gagnant.">
+  <meta name="theme-color" content="#101619">
+  <title>Puissance 4 — Mathéo Morel Ramirez</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="puissance-4-jeu.js" defer></script>
+</head>
+<body class="project-page">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="wordmark" href="../index.html">
+        <span class="monogram" aria-hidden="true">M<span>.</span></span>
+        <span>Mathéo Morel Ramirez</span>
+      </a>
+      <a class="header-contact" href="../index.html#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre">
+      <div class="shell hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Logique et programmation</p>
+        <h1 id="titre">Puissance 4</h1>
+        <p class="intro">Programmer un jeu en terminal qui gère les coups des joueurs et détecte un alignement gagnant.</p>
+        <div class="actions">
+          <a class="button button-main" href="#puissance4-jeu">Jouer à deux <span class="arrow arrow-down" aria-hidden="true"></span></a>
+          <a class="button button-quiet" href="../index.html#projets">Retour aux projets</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" aria-label="Explication du projet">
+      <div class="shell">
+        <div class="two-col">
+          <figure class="card prototype-photo">
+            <video class="project-video" controls playsinline preload="metadata" poster="../images/puissance4-numeros.webp" aria-label="Démonstration de Puissance 4 en terminal">
+              <source src="../images/puissance4-demonstration.mp4" type="video/mp4">
+            </video>
+            <figcaption>Démonstration reconstituée du jeu en terminal. Les pions se placent au fil des tours, puis le jeu annonce la victoire du joueur rouge après un alignement horizontal. <a href="../images/puissance4-demonstration.mp4">Ouvrir la vidéo</a></figcaption>
+          </figure>
+          <div class="project-detail-copy">
+            <article class="card">
+              <h2>Déroulement d’un tour</h2>
+              <p>Le joueur choisit une colonne. Le programme y place le pion dans la première case libre en partant du bas, puis actualise l’affichage de la grille.</p>
+            </article>
+            <article class="card">
+              <h2>Détecter une victoire</h2>
+              <p>Après chaque coup, le programme vérifie si le pion placé complète un alignement de quatre pions du même joueur. La règle s’applique à l’horizontale, à la verticale et dans les deux sens en diagonale.</p>
+            </article>
+            <article class="card">
+              <h2>Comment vérifier le jeu ?</h2>
+              <ol>
+                <li>Jouer plusieurs coups dans la même colonne pour vérifier que les pions s’empilent dans le bon ordre et que la grille affichée correspond aux coups joués.</li>
+                <li>Préparer des alignements de quatre pions dans chaque direction pour vérifier que la victoire est annoncée au bon tour.</li>
+                <li>Essayer un alignement de trois pions ou une suite interrompue par un pion adverse pour vérifier que le jeu n’annonce pas de victoire.</li>
+              </ol>
+            </article>
+            <article class="card">
+              <h2>Compétences mobilisées</h2>
+              <p>Gérer les entrées des joueurs, représenter l’état de la grille et traduire une règle de victoire en logique de programmation.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light alternate" id="puissance4-jeu" aria-labelledby="titre-jeu">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="titre-jeu">Jouer au Puissance 4</h2>
+          <p>À deux sur le même écran, choisissez une colonne à tour de rôle. Le premier à aligner quatre pions gagne.</p>
+        </div>
+        <div class="card jeu-panneau">
+          <div class="jeu-barre">
+            <p id="jeu-etat" role="status">Au tour du joueur rouge.</p>
+            <button type="button" class="button jeu-rejouer" id="jeu-rejouer">Nouvelle partie</button>
+          </div>
+          <div class="jeu-plateau">
+            <div class="jeu-commandes" role="group" aria-label="Choisir une colonne de 0 à 6">
+              <button type="button" class="jeu-colonne" data-colonne="0" aria-label="Colonne 0">0</button>
+              <button type="button" class="jeu-colonne" data-colonne="1" aria-label="Colonne 1">1</button>
+              <button type="button" class="jeu-colonne" data-colonne="2" aria-label="Colonne 2">2</button>
+              <button type="button" class="jeu-colonne" data-colonne="3" aria-label="Colonne 3">3</button>
+              <button type="button" class="jeu-colonne" data-colonne="4" aria-label="Colonne 4">4</button>
+              <button type="button" class="jeu-colonne" data-colonne="5" aria-label="Colonne 5">5</button>
+              <button type="button" class="jeu-colonne" data-colonne="6" aria-label="Colonne 6">6</button>
+            </div>
+            <div id="jeu-grille" class="jeu-grille" aria-hidden="true"></div>
+          </div>
+          <noscript><p>Activez JavaScript dans votre navigateur pour jouer.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <p>Mathéo Morel Ramirez · Portfolio GEII</p>
+      <a class="button button-quiet" href="../index.html#projets">Tous les projets</a>
+    </div>
+  </footer>
+</body>
+</html>

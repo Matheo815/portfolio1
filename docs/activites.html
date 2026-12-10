@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les activités et centres d’intérêt de Mathéo Morel Ramirez, étudiant en BUT GEII.">
+  <meta name="theme-color" content="#101619">
+  <title>Mes activités et centres d’intérêt — Mathéo Morel Ramirez</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="project-page activities-page">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="wordmark" href="index.html">
+        <span class="monogram" aria-hidden="true">M<span>.</span></span>
+        <span>Mathéo Morel Ramirez</span>
+      </a>
+      <a class="header-contact" href="index.html#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre">
+      <div class="shell hero-copy">
+        <h1 id="titre">Mes activités et centres d’intérêt</h1>
+        <p class="intro">La cuisine du monde, les voyages et la musique m’intéressent au quotidien. En BUT GEII, je retrouve cette curiosité dans les projets d’électronique et de robotique.</p>
+        <div class="actions">
+          <a class="button button-main" href="index.html#activites">Retour au portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" aria-labelledby="titre-loisirs">
+      <div class="shell">
+        <div class="section-head"><h2 id="titre-loisirs">Mes loisirs</h2></div>
+        <div class="three-col">
+          <article class="card project interest-card">
+            <img class="project-image" src="images/cuisine.jpg" alt="Assiette de céréales et de légumes entourée d’ingrédients frais" width="800" height="560">
+            <div class="card-body">
+              <h3>Cuisine du monde</h3>
+              <p>Ce qui m’intéresse, c’est de découvrir comment les ingrédients, les épices et les modes de cuisson varient d’une cuisine à l’autre. Une recette permet aussi de mieux comprendre les habitudes et les traditions d’un pays.</p>
+            </div>
+          </article>
+          <article class="card project interest-card">
+            <img class="project-image" src="images/voyage.jpg" alt="Petit globe tenu à la main devant un paysage montagneux" width="800" height="560">
+            <div class="card-body">
+              <h3>Voyages</h3>
+              <p>J’aime l’idée de découvrir un lieu à travers ses paysages, son architecture et la vie quotidienne de ses habitants. Les marchés et les spécialités locales font le lien avec mon intérêt pour la cuisine du monde.</p>
+            </div>
+          </article>
+          <article class="card project interest-card">
+            <img class="project-image" src="images/musique.jpg" alt="Public devant une scène de concert éclairée en rouge" width="800" height="560">
+            <div class="card-body">
+              <h3>Musique</h3>
+              <p>La musique m’intéresse pour la variété des rythmes et des ambiances. Le tempo fait aussi le lien avec mon métronome réglable, un montage conçu en cours pour générer un rythme à intervalles réguliers.</p>
+              <a class="text-link" href="projets/metronome.html">Voir le projet de métronome <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </article>
+        </div>
+        <p class="photo-credits">Photos d’illustration Pexels · <a href="https://www.pexels.com/photo/1640777/">Cuisine</a> · <a href="https://www.pexels.com/photo/346885/">Voyages</a> · <a href="https://www.pexels.com/photo/1763075/">Musique</a></p>
+      </div>
+    </section>
+
+    <section class="section light alternate" aria-labelledby="titre-technique">
+      <div class="shell">
+        <div class="section-head"><h2 id="titre-technique">Mes intérêts techniques</h2></div>
+        <div class="two-col">
+          <figure class="card interest-project-photo">
+            <img src="images/electronique.jpg" width="800" height="560" alt="Mains raccordant des fils à une plaque d’essai près d’une carte Arduino" loading="lazy">
+            <figcaption>Prototypage sur plaque d’essai · <a href="https://www.pexels.com/photo/close-up-of-a-person-connecting-electronic-components-15470540/">Photo d’illustration Pexels</a></figcaption>
+          </figure>
+          <article class="card project-detail-copy">
+            <h3>Électronique, robotique et programmation embarquée</h3>
+            <p><strong>Commande câblée.</strong> Le robot sans Arduino compare le signal de ses capteurs à un seuil. Des circuits logiques utilisent le résultat pour commander les moteurs, tandis qu’un temporisateur NE555 stabilise la commande. Ce projet m’a permis de suivre un signal depuis sa détection jusqu’à son effet sur les roues.</p>
+            <p><strong>Commande programmée.</strong> Sur le robot Arduino, le programme lit les capteurs et corrige la trajectoire en modulant la commande des moteurs. Le projet aborde aussi la priorité à droite, la détection d’obstacle et le réglage de la vitesse par potentiomètre.</p>
+            <p><strong>Application industrielle.</strong> Cette chaîne de commande se retrouve en automatisme : un capteur renseigne l’automate, l’automate décide de l’action à effectuer, et l’interface de supervision permet à l’opérateur de suivre les états et les alarmes.</p>
+            <ul>
+              <li><a class="text-link" href="projets/robot-sans-arduino.html">Robot suiveur de ligne sans Arduino</a></li>
+              <li><a class="text-link" href="projets/robot-arduino.html">Robot suiveur de ligne avec Arduino</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <p>Mathéo Morel Ramirez · Portfolio GEII</p>
+      <a class="button button-quiet" href="index.html#activites">Retour au portfolio</a>
+    </div>
+  </footer>
+</body>
+</html>

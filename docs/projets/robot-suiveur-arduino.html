@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Programmer un robot pour suivre une ligne au sol et corriger sa trajectoire lorsqu’il s’en écarte.">
+  <meta name="theme-color" content="#101619">
+  <title>Robot suiveur de ligne avec Arduino — Mathéo Morel Ramirez</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="project-page">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="wordmark" href="../index.html">
+        <span class="monogram" aria-hidden="true">M<span>.</span></span>
+        <span>Mathéo Morel Ramirez</span>
+      </a>
+      <a class="header-contact" href="../index.html#contact">Contact <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" aria-labelledby="titre">
+      <div class="shell hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Projet GEII · Pilotage des moteurs</p>
+        <h1 id="titre">Robot suiveur de ligne avec Arduino</h1>
+        <p class="intro">Programmer un robot pour suivre une ligne au sol et corriger sa trajectoire lorsqu’il s’en écarte.</p>
+        <div class="actions">
+          <a class="button button-main" href="../index.html#projets">Retour aux projets</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light alternate" aria-labelledby="titre-bilan">
+      <div class="shell">
+        <div class="section-head"><h2 id="titre-bilan">Mon bilan de projet</h2></div>
+        <div class="three-col">
+          <article class="card">
+            <h3>Mon rôle</h3>
+            <p>La partie présentée ici porte sur la programmation de la commande PWM du moteur gauche. Ma contribution individuelle au code, au câblage et aux réglages reste à préciser.</p>
+          </article>
+          <article class="card">
+            <h3>Une difficulté rencontrée</h3>
+            <p>Le point technique étudié était de gérer les deux consignes extrêmes et les valeurs intermédiaires. Le code fixe l’état de la sortie à 0 % et 100 %, et utilise le temporisateur 3 entre ces deux valeurs.</p>
+          </article>
+          <article class="card">
+            <h3>Résultat</h3>
+            <p>Le code permet de régler le rapport cyclique à partir de la consigne. Les résultats des essais sur piste restent à renseigner, notamment le retour sur la ligne après un écart et la réaction devant un obstacle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" aria-label="Explication du projet">
+      <div class="shell">
+        <div class="two-col">
+          <article class="card">
+            <h2>Repérer la ligne</h2>
+            <p>Les capteurs orientés vers le sol fournissent à l’Arduino des signaux qui varient selon leur position par rapport à la ligne. Le programme utilise ces signaux pour déterminer si le robot est centré ou s’il doit corriger sa trajectoire.</p>
+          </article>
+          <article class="card">
+            <h2>Corriger la trajectoire</h2>
+            <p>Lorsque le robot s’écarte de la ligne, le programme modifie les consignes des roues gauche et droite. Une différence de vitesse entre les roues fait tourner le robot. Le programme relit les capteurs pour adapter la correction à la nouvelle position.</p>
+            <p>Le projet inclut également une règle de priorité à droite aux intersections, la détection d’obstacle et un potentiomètre pour régler la vitesse.</p>
+          </article>
+          <article class="card" id="commande-moteur">
+            <h2>Commande PWM du moteur gauche</h2>
+            <p>Pour régler la puissance fournie au moteur gauche, l’Arduino alterne rapidement entre deux états. Le rapport cyclique indique la part du temps passée à l’état haut à chaque période. Avec un rapport cyclique de 50 %, l’état haut occupe la moitié de la période.</p>
+          </article>
+          <article class="card">
+            <h2>Comment vérifier le fonctionnement ?</h2>
+            <ol>
+              <li>Placer le robot au centre de la ligne, puis le décaler de chaque côté et comparer les valeurs renvoyées par les capteurs.</li>
+              <li>Observer le signal sur la broche 5 à l’oscilloscope pour des consignes de 0, 0,5 et 1. Pour la consigne intermédiaire, diviser la durée de l’état haut par la période pour vérifier le rapport cyclique.</li>
+              <li>Faire rouler le robot sur une ligne au sol et vérifier que les corrections le ramènent vers la ligne après un écart de chaque côté.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-layout">
+      <p>Mathéo Morel Ramirez · Portfolio GEII</p>
+      <a class="button button-quiet" href="../index.html#projets">Tous les projets</a>
+    </div>
+  </footer>
+</body>
+</html>
